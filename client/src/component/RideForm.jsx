@@ -1,0 +1,182 @@
+import { useState, useEffect } from "react";
+
+const EMPTY_PHOTO = { url: "", locationName: "", mapsPinUrl: "", caption: "" };
+
+const EMPTY_FORM = {
+  title: "",
+  origin: "",
+  destination: "",
+  mapsUrl: "",
+  distanceKm: "",
+  fuelCost: "0",
+  tollCost: "0",
+  otherCost: "0",
+  rideDate: new Date().toISOString().slice(0, 10),
+  notes: "",
+  isPublic: false,
+  photos: []
+};
+
+export default function RideForm({ initialRide, onSubmit, onCancel, error }) {
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [photoDraft, setPhotoDraft] = useState(EMPTY_PHOTO);
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (initialRide) {
+      setForm({
+        ...EMPTY_FORM,
+        ...initialRide,
+        distanceKm: String(initialRide.distanceKm ?? ""),
+        fuelCost: String(initialRide.fuelCost ?? 0),
+        tollCost: String(initialRide.tollCost ?? 0),
+        otherCost: String(initialRide.otherCost ?? 0),
+        rideDate: initialRide.rideDate
+          ? new Date(initialRide.rideDate).toISOString().slice(0, 10)
+          : EMPTY_FORM.rideDate,
+        photos: initialRide.photos || []
+      });
+    } else {
+      setForm(EMPTY_FORM);
+    }
+  }, [initialRide]);
+
+  function addWaypoint() {
+    if (!photoDraft.url.trim() || !photoDraft.locationName.trim()) return;
+    setForm((prev) => ({ ...prev, photos: [...prev.photos, { ...photoDraft }] }));
+    setPhotoDraft(EMPTY_PHOTO);
+  }
+
+  function removeWaypoint(index) {
+    setForm((prev) => ({
+      ...prev,
+      photos: prev.photos.filter((_, i) => i !== index)
+    }));
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setSubmitting(true);
+    try {
+      const saved = await onSubmit({
+        ...form,
+        distanceKm: Number(form.distanceKm),
+        fuelCost: Number(form.fuelCost || 0),
+        tollCost: Number(form.tollCost || 0),
+        otherCost: Number(form.otherCost || 0)
+      });
+      if (saved && !initialRide) setForm(EMPTY_FORM);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+      <div className="flex items-center justify-between">
+        <h2 className="text-lg font-semibold text-slate-900">
+          {initialRide ? "Edit Ride" : "Log a New Ride"}
+        </h2>
+        {initialRide && (
+          <button type="button" onClick={onCancel} className="text-sm text-slate-500 hover:underline">
+            Cancel Edit
+          </button>
+        )}
+      </div>
+
+      {error && (
+        <div className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
+          {error}
+        </div>
+      )}
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        <input required placeholder="Ride title (e.g., Hinjawadi to Lavasa)" value={form.title}
+          onChange={(e) => setForm({ ...form, title: e.target.value })}
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        <input required placeholder="Start / Origin" value={form.origin}
+          onChange={(e) => setForm({ ...form, origin: e.target.value })}
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        <input required placeholder="Destination" value={form.destination}
+          onChange={(e) => setForm({ ...form, destination: e.target.value })}
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-5">
+        <input required type="number" step="0.1" min="0.1" placeholder="Distance (km)" value={form.distanceKm}
+          onChange={(e) => setForm({ ...form, distanceKm: e.target.value })}
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        <input type="number" min="0" placeholder="Fuel cost" value={form.fuelCost}
+          onChange={(e) => setForm({ ...form, fuelCost: e.target.value })}
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        <input type="number" min="0" placeholder="Toll cost" value={form.tollCost}
+          onChange={(e) => setForm({ ...form, tollCost: e.target.value })}
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        <input type="number" min="0" placeholder="Other cost" value={form.otherCost}
+          onChange={(e) => setForm({ ...form, otherCost: e.target.value })}
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        <input type="date" value={form.rideDate}
+          onChange={(e) => setForm({ ...form, rideDate: e.target.value })}
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <input type="url" placeholder="Google Maps Route URL (https://...)" value={form.mapsUrl}
+          onChange={(e) => setForm({ ...form, mapsUrl: e.target.value })}
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        <input placeholder="Notes (road condition, traffic, bike)" value={form.notes}
+          onChange={(e) => setForm({ ...form, notes: e.target.value })}
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+      </div>
+
+      <div className="rounded-lg bg-slate-50 border border-slate-200 p-3 space-y-2">
+        <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+          Location-Linked Photo Waypoints
+        </p>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+          <input type="url" placeholder="Image URL (https://...)" value={photoDraft.url}
+            onChange={(e) => setPhotoDraft({ ...photoDraft, url: e.target.value })}
+            className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
+          <input placeholder="Exact spot (e.g., Mulshi Dam)" value={photoDraft.locationName}
+            onChange={(e) => setPhotoDraft({ ...photoDraft, locationName: e.target.value })}
+            className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
+          <input type="url" placeholder="Maps pin link (optional)" value={photoDraft.mapsPinUrl}
+            onChange={(e) => setPhotoDraft({ ...photoDraft, mapsPinUrl: e.target.value })}
+            className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
+          <input placeholder="Photo caption (optional)" value={photoDraft.caption}
+            onChange={(e) => setPhotoDraft({ ...photoDraft, caption: e.target.value })}
+            className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
+          <button type="button" onClick={addWaypoint}
+            className="rounded bg-slate-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-700">
+            + Add Photo Pin
+          </button>
+        </div>
+
+        {form.photos.length > 0 && (
+          <div className="flex flex-wrap gap-2 pt-1">
+            {form.photos.map((p, idx) => (
+              <span key={idx} className="inline-flex items-center gap-2 rounded-full bg-white border px-3 py-1 text-xs">
+                {p.locationName}
+                <button type="button" onClick={() => removeWaypoint(idx)} className="text-red-600 font-bold">
+                  ×
+                </button>
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <label className="inline-flex items-center gap-2 text-sm text-slate-700">
+          <input type="checkbox" checked={form.isPublic}
+            onChange={(e) => setForm({ ...form, isPublic: e.target.checked })} />
+          Share publicly in Community Routes
+        </label>
+        <button disabled={submitting} type="submit"
+          className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50">
+          {submitting ? "Saving..." : initialRide ? "Update Ride" : "Save Ride"}
+        </button>
+      </div>
+    </form>
+  );
+}
