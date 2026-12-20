@@ -140,12 +140,6 @@ Open **`http://localhost:5173`** in your browser. Vite proxies `/api/*` requests
 ### Community Routes
 ![Community Routes feed](docs/community-routes.png)
 
-=======
-### Community Routes
-![Community Routes feed](docs/community-routes.png)
->>>>>>> 7500888 (Added photos)
-- 
-
 ---
 
 ## 8. AI Development Experience (CodeZero)
