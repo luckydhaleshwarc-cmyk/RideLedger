@@ -131,11 +131,6 @@ Open **`http://localhost:5173`** in your browser. Vite proxies `/api/*` requests
 ### My Rides
 ![My Rides dashboard](docs/my-rides.png)
 
-<<<<<<< HEAD
-## Screenshots
-
-### My Rides
-![My Rides dashboard](docs/my-rides.png)
 
 ### Community Routes
 ![Community Routes feed](docs/community-routes.png)
