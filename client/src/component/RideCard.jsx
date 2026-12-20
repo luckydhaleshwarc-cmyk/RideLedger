@@ -1,3 +1,40 @@
+import { useState } from "react";
+
+function PhotoWaypoint({ photo }) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  return (
+    <figure className="rounded-lg border border-slate-200 overflow-hidden bg-slate-50">
+      {imageFailed ? (
+        <div
+          role="img"
+          aria-label={`Image unavailable for ${photo.locationName}`}
+          className="flex h-36 items-center justify-center bg-slate-100 px-4 text-center text-sm text-slate-500"
+        >
+          Image unavailable
+        </div>
+      ) : (
+        <img
+          src={photo.url}
+          alt={photo.locationName}
+          className="h-36 w-full object-cover"
+          onError={() => setImageFailed(true)}
+        />
+      )}
+      <figcaption className="p-2.5 text-xs space-y-1">
+        <p className="font-semibold text-slate-800">{photo.locationName}</p>
+        {photo.caption && <p className="text-slate-600">{photo.caption}</p>}
+        {photo.mapsPinUrl && (
+          <a href={photo.mapsPinUrl} target="_blank" rel="noreferrer"
+            className="inline-block text-blue-600 hover:underline">
+            View Exact Pin ↗
+          </a>
+        )}
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function RideCard({ ride, canManage, onEdit, onDelete, onTogglePublic }) {
   const totalCost = (ride.fuelCost || 0) + (ride.tollCost || 0) + (ride.otherCost || 0);
   const costPerKm = ride.distanceKm > 0 ? (totalCost / ride.distanceKm).toFixed(2) : "0.00";
@@ -36,23 +73,7 @@ export default function RideCard({ ride, canManage, onEdit, onDelete, onTogglePu
 
       {ride.photos?.length > 0 && (
         <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 pt-1">
-          {ride.photos.map((photo, i) => (
-            <figure key={i} className="rounded-lg border border-slate-200 overflow-hidden bg-slate-50">
-              <img src={photo.url} alt={photo.locationName}
-                className="h-36 w-full object-cover"
-                onError={(e) => { e.currentTarget.style.display = "none"; }} />
-              <figcaption className="p-2.5 text-xs space-y-1">
-                <p className="font-semibold text-slate-800">{photo.locationName}</p>
-                {photo.caption && <p className="text-slate-600">{photo.caption}</p>}
-                {photo.mapsPinUrl && (
-                  <a href={photo.mapsPinUrl} target="_blank" rel="noreferrer"
-                    className="inline-block text-blue-600 hover:underline">
-                    View Exact Pin ↗
-                  </a>
-                )}
-              </figcaption>
-            </figure>
-          ))}
+          {ride.photos.map((photo, i) => <PhotoWaypoint key={`${photo.url}-${i}`} photo={photo} />)}
         </div>
       )}
 
