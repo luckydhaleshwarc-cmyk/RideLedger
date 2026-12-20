@@ -129,10 +129,11 @@ Open **`http://localhost:5173`** in your browser. Vite proxies `/api/*` requests
 ## 7. Screenshots or Short Demonstration
 > Replace the placeholders below with screenshots saved in `docs/` before final submission.
 
-- **My Rides & Summary Strip:** `![My Rides Dashboard](./docs/my-rides.png)`
-- **Log Ride & Photo Waypoints Form:** `![Add Ride with Photo Pins](./docs/photo-waypoints.png)`
-- **Community Routes Feed:** `![Community Routes Public View](./docs/community-routes.png)`
-- **Short Demo Video / GIF:** `[Watch Demo](#)` *(optional)*
+- **My Rides & Summary Strip:** `<img width="1908" height="949" alt="image" src="https://github.com/user-attachments/assets/a0a1c20f-113b-44d5-baec-5f7378f36402" />
+`
+- **Community Routes Feed:** `<img width="1438" height="764" alt="image" src="https://github.com/user-attachments/assets/eb7745da-ae62-47eb-bb68-bdadaed00ac0" />
+`
+- 
 
 ---
 
