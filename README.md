@@ -129,10 +129,14 @@ Open **`http://localhost:5173`** in your browser. Vite proxies `/api/*` requests
 ## 7. Screenshots or Short Demonstration
 > Replace the placeholders below with screenshots saved in `docs/` before final submission.
 
-- **My Rides & Summary Strip:** `https://github.com/luckydhaleshwarc-cmyk/RideLedger/blob/main/docs/my-rides.png
-`
-- **Community Routes Feed:** `
-`
+## Screenshots
+
+### My Rides
+![My Rides dashboard](docs/my-rides.png)
+
+### Community Routes
+![Community Routes feed](docs/community-routes.png)
+
 - 
 
 ---
