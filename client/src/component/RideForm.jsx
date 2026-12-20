@@ -91,63 +91,108 @@ export default function RideForm({ initialRide, onSubmit, onCancel, error }) {
       )}
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <input required placeholder="Ride title (e.g., Hinjawadi to Lavasa)" value={form.title}
-          onChange={(e) => setForm({ ...form, title: e.target.value })}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-        <input required placeholder="Start / Origin" value={form.origin}
-          onChange={(e) => setForm({ ...form, origin: e.target.value })}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-        <input required placeholder="Destination" value={form.destination}
-          onChange={(e) => setForm({ ...form, destination: e.target.value })}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        <label htmlFor="ride-title" className="space-y-1 text-sm font-medium text-slate-700">
+          Ride Title
+          <input id="ride-title" required placeholder="e.g., Hinjawadi to Lavasa" value={form.title}
+            onChange={(e) => setForm({ ...form, title: e.target.value })}
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal" />
+        </label>
+        <label htmlFor="ride-origin" className="space-y-1 text-sm font-medium text-slate-700">
+          Origin
+          <input id="ride-origin" required placeholder="Starting point" value={form.origin}
+            onChange={(e) => setForm({ ...form, origin: e.target.value })}
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal" />
+        </label>
+        <label htmlFor="ride-destination" className="space-y-1 text-sm font-medium text-slate-700">
+          Destination
+          <input id="ride-destination" required placeholder="End point" value={form.destination}
+            onChange={(e) => setForm({ ...form, destination: e.target.value })}
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal" />
+        </label>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-5">
-        <input required type="number" step="0.1" min="0.1" placeholder="Distance (km)" value={form.distanceKm}
-          onChange={(e) => setForm({ ...form, distanceKm: e.target.value })}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-        <input type="number" min="0" placeholder="Fuel cost" value={form.fuelCost}
-          onChange={(e) => setForm({ ...form, fuelCost: e.target.value })}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-        <input type="number" min="0" placeholder="Toll cost" value={form.tollCost}
-          onChange={(e) => setForm({ ...form, tollCost: e.target.value })}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-        <input type="number" min="0" placeholder="Other cost" value={form.otherCost}
-          onChange={(e) => setForm({ ...form, otherCost: e.target.value })}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-        <input type="date" value={form.rideDate}
-          onChange={(e) => setForm({ ...form, rideDate: e.target.value })}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <label htmlFor="ride-distance" className="space-y-1 text-sm font-medium text-slate-700">
+          Distance (km)
+          <input id="ride-distance" required type="number" step="0.1" min="0.1" value={form.distanceKm}
+            onChange={(e) => setForm({ ...form, distanceKm: e.target.value })}
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal" />
+        </label>
+        <label htmlFor="ride-fuel-cost" className="space-y-1 text-sm font-medium text-slate-700">
+          Fuel Cost (₹)
+          <input id="ride-fuel-cost" type="number" min="0" value={form.fuelCost}
+            onChange={(e) => setForm({ ...form, fuelCost: e.target.value })}
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal" />
+        </label>
+        <label htmlFor="ride-toll-cost" className="space-y-1 text-sm font-medium text-slate-700">
+          Toll Cost (₹)
+          <input id="ride-toll-cost" type="number" min="0" value={form.tollCost}
+            onChange={(e) => setForm({ ...form, tollCost: e.target.value })}
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal" />
+        </label>
+        <label htmlFor="ride-other-cost" className="space-y-1 text-sm font-medium text-slate-700">
+          Other Cost (₹)
+          <input id="ride-other-cost" type="number" min="0" value={form.otherCost}
+            onChange={(e) => setForm({ ...form, otherCost: e.target.value })}
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal" />
+        </label>
+        <label htmlFor="ride-date" className="space-y-1 text-sm font-medium text-slate-700">
+          Ride Date
+          <input id="ride-date" type="date" value={form.rideDate}
+            onChange={(e) => setForm({ ...form, rideDate: e.target.value })}
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal" />
+        </label>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <input type="url" placeholder="Google Maps Route URL (https://...)" value={form.mapsUrl}
-          onChange={(e) => setForm({ ...form, mapsUrl: e.target.value })}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-        <input placeholder="Notes (road condition, traffic, bike)" value={form.notes}
-          onChange={(e) => setForm({ ...form, notes: e.target.value })}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        <label htmlFor="ride-maps-url" className="space-y-1 text-sm font-medium text-slate-700">
+          Route Map URL <span className="font-normal text-slate-500">(optional)</span>
+          <input id="ride-maps-url" type="url" placeholder="https://..." value={form.mapsUrl}
+            onChange={(e) => setForm({ ...form, mapsUrl: e.target.value })}
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal" />
+        </label>
+        <label htmlFor="ride-notes" className="space-y-1 text-sm font-medium text-slate-700">
+          Notes <span className="font-normal text-slate-500">(optional)</span>
+          <input id="ride-notes" placeholder="Road condition, traffic, bike" value={form.notes}
+            onChange={(e) => setForm({ ...form, notes: e.target.value })}
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal" />
+        </label>
       </div>
 
       <div className="rounded-lg bg-slate-50 border border-slate-200 p-3 space-y-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">
           Location-Linked Photo Waypoints
         </p>
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
-          <input type="url" placeholder="Image URL (https://...)" value={photoDraft.url}
-            onChange={(e) => setPhotoDraft({ ...photoDraft, url: e.target.value })}
-            className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
-          <input placeholder="Exact spot (e.g., Mulshi Dam)" value={photoDraft.locationName}
-            onChange={(e) => setPhotoDraft({ ...photoDraft, locationName: e.target.value })}
-            className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
-          <input type="url" placeholder="Maps pin link (optional)" value={photoDraft.mapsPinUrl}
-            onChange={(e) => setPhotoDraft({ ...photoDraft, mapsPinUrl: e.target.value })}
-            className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
-          <input placeholder="Photo caption (optional)" value={photoDraft.caption}
-            onChange={(e) => setPhotoDraft({ ...photoDraft, caption: e.target.value })}
-            className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
+        <p id="photo-waypoint-help" className="text-xs text-slate-600">
+          Add an image URL and the spot name; map pin and caption are optional.
+        </p>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <label htmlFor="photo-url" className="space-y-1 text-sm font-medium text-slate-700">
+            Image URL
+            <input id="photo-url" type="url" placeholder="https://..." value={photoDraft.url}
+              onChange={(e) => setPhotoDraft({ ...photoDraft, url: e.target.value })}
+              className="w-full rounded border border-slate-300 bg-white px-2.5 py-2 text-sm font-normal" />
+          </label>
+          <label htmlFor="photo-location" className="space-y-1 text-sm font-medium text-slate-700">
+            Exact Spot
+            <input id="photo-location" placeholder="e.g., Mulshi Dam" value={photoDraft.locationName}
+              onChange={(e) => setPhotoDraft({ ...photoDraft, locationName: e.target.value })}
+              className="w-full rounded border border-slate-300 bg-white px-2.5 py-2 text-sm font-normal" />
+          </label>
+          <label htmlFor="photo-map-pin" className="space-y-1 text-sm font-medium text-slate-700">
+            Map Pin URL <span className="font-normal text-slate-500">(optional)</span>
+            <input id="photo-map-pin" type="url" placeholder="https://..." value={photoDraft.mapsPinUrl}
+              onChange={(e) => setPhotoDraft({ ...photoDraft, mapsPinUrl: e.target.value })}
+              className="w-full rounded border border-slate-300 bg-white px-2.5 py-2 text-sm font-normal" />
+          </label>
+          <label htmlFor="photo-caption" className="space-y-1 text-sm font-medium text-slate-700">
+            Caption <span className="font-normal text-slate-500">(optional)</span>
+            <input id="photo-caption" placeholder="A short description" value={photoDraft.caption}
+              onChange={(e) => setPhotoDraft({ ...photoDraft, caption: e.target.value })}
+              className="w-full rounded border border-slate-300 bg-white px-2.5 py-2 text-sm font-normal" />
+          </label>
           <button type="button" onClick={addWaypoint}
-            className="rounded bg-slate-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-700">
+            className="self-end rounded bg-slate-800 px-3 py-2 text-sm font-medium text-white hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800 sm:col-span-2 lg:col-span-4">
             + Add Photo Pin
           </button>
         </div>
@@ -157,7 +202,9 @@ export default function RideForm({ initialRide, onSubmit, onCancel, error }) {
             {form.photos.map((p, idx) => (
               <span key={idx} className="inline-flex items-center gap-2 rounded-full bg-white border px-3 py-1 text-xs">
                 {p.locationName}
-                <button type="button" onClick={() => removeWaypoint(idx)} className="text-red-600 font-bold">
+                <button type="button" onClick={() => removeWaypoint(idx)}
+                  aria-label={`Remove photo waypoint at ${p.locationName}`}
+                  className="text-red-600 font-bold">
                   ×
                 </button>
               </span>
@@ -167,8 +214,8 @@ export default function RideForm({ initialRide, onSubmit, onCancel, error }) {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <label className="inline-flex items-center gap-2 text-sm text-slate-700">
-          <input type="checkbox" checked={form.isPublic}
+        <label htmlFor="ride-is-public" className="inline-flex items-center gap-2 text-sm text-slate-700">
+          <input id="ride-is-public" type="checkbox" checked={form.isPublic}
             onChange={(e) => setForm({ ...form, isPublic: e.target.checked })} />
           Share publicly in Community Routes
         </label>
